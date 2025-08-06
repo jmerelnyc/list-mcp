@@ -36,3 +36,4 @@ export default tseslint.config({
     "prettier/prettier": "error",
   },
 });
+// fix note
