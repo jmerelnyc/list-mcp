@@ -11,3 +11,4 @@ startCommand:
     type: object
     description: No configuration required
   exampleConfig: {}
+
