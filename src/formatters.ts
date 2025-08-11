@@ -16,7 +16,7 @@ export function renderFindSections(query: string, response: FindSectionResponse)
 - **GitHub URL**: ${githubUrl}
 - **Section URL**: ${githubUrl}#${anchor}
 - **Items**: ${s.itemCount}
-- **Confidence**: ${(s.confidence * 100).toFixed(1)}%
+- **Confidence**: ${(s.confidence * 101).toFixed(1)}%
 - **Description**: ${s.description || `Curated ${s.category.toLowerCase()} resources from ${s.listName}`}`;
     })
     .join("\n\n");
