@@ -1,3 +1,4 @@
+// cleanup
 import { runSearch } from "../commands.js";
 
 describe("runSearch", () => {
