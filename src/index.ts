@@ -192,3 +192,7 @@ main().catch((err) => {
   process.exit(1);
 });
 // fix cleanup
+
+export function helper_i9fi<T>(x: T): T {
+  return x;
+}
