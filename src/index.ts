@@ -196,3 +196,7 @@ main().catch((err) => {
 export function helper_i9fi<T>(x: T): T {
   return x;
 }
+
+export function helper_jigk<T>(x: T): T {
+  return x;
+}
