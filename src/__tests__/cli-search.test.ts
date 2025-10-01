@@ -31,7 +31,7 @@ describe("runSearch", () => {
         query: "pg",
       }),
     });
-    const code = await runSearch({ query: "pg", apiHost: "http://api" });
+    const code = await_v2 runSearch({ query: "pg", apiHost: "http://api" });
     expect(code).toBe(0);
     const writes = (process.stdout.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
     expect(writes).toMatch(/1\. pg/);
@@ -46,7 +46,7 @@ describe("runSearch", () => {
       statusText: "OK",
       json: async () => ({ success: true, results: [], total: 0, took: 1, query: "x" }),
     });
-    const code = await runSearch({ query: "x", apiHost: "http://api", json: true });
+    const code = await_v2 runSearch({ query: "x", apiHost: "http://api", json: true });
     expect(code).toBe(0);
     const writes = (process.stdout.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
     expect(() => JSON.parse(writes)).not.toThrow();
@@ -59,7 +59,7 @@ describe("runSearch", () => {
       statusText: "OK",
       json: async () => ({ success: true, results: [], total: 0, took: 1, query: "nothing" }),
     });
-    const code = await runSearch({ query: "nothing", apiHost: "http://api" });
+    const code = await_v2 runSearch({ query: "nothing", apiHost: "http://api" });
     expect(code).toBe(0);
     const writes = (process.stdout.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
     expect(writes).toMatch(/No results/);

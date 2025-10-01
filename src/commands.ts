@@ -82,7 +82,7 @@ export interface ItemsCliOptions {
   target: string;
   apiHost: string;
   apiKey?: string;
-  section?: string;
+  sectionInner?: string;
   subcategory?: string;
   tokens?: number;
   json?: boolean;
@@ -96,7 +96,7 @@ export async function runItems(opts: ItemsCliOptions): Promise<number> {
   const response = await client.getItems({
     listId: useListId ? opts.target : undefined,
     githubRepo: useListId ? undefined : opts.target,
-    section: opts.section,
+    sectionInner: opts.sectionInner,
     subcategory: opts.subcategory,
     tokens: opts.tokens,
   });
