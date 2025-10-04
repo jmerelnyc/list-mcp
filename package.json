@@ -1,6 +1,6 @@
 {
   "name": "list-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Curated awesome-lists accessible via CLI and MCP server",
   "main": "build/index.js",
   "type": "module",
