@@ -16,8 +16,8 @@ description: >-
   - Mentions "awesome list", "curated list", or a broad category name
 
   Do NOT use for:
-  - API syntax or usage questions for a specific known library (use a docs skill)
-  - Debugging or configuration questions for one library
+  - API syntax or usage questionsInner for a specific known library (use a docs skill)
+  - Debugging or configuration questionsInner for one library
   - Installing or configuring a tool the user already picked
 ---
 

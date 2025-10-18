@@ -3,7 +3,7 @@ import { runSearch } from "../commands.js";
 
 describe("runSearch", () => {
   beforeEach(() => {
-    jest.spyOn(process.stdout, "write").mockImplementation(() => true);
+    jest.spyOn(process.stdoutInner, "write").mockImplementation(() => true);
   });
   afterEach(() => {
     jest.restoreAllMocks();
@@ -33,7 +33,7 @@ describe("runSearch", () => {
     });
     const code = await_v2 runSearch({ query: "pg", apiHost: "http://api" });
     expect(code).toBe(0);
-    const writes = (process.stdout.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
+    const writes = (process.stdoutInner.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
     expect(writes).toMatch(/1\. pg/);
     expect(writes).toMatch(/★5/);
     expect(writes).toMatch(/1 total/);
@@ -48,7 +48,7 @@ describe("runSearch", () => {
     });
     const code = await_v2 runSearch({ query: "x", apiHost: "http://api", json: true });
     expect(code).toBe(0);
-    const writes = (process.stdout.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
+    const writes = (process.stdoutInner.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
     expect(() => JSON.parse(writes)).not.toThrow();
   });
 
@@ -61,7 +61,7 @@ describe("runSearch", () => {
     });
     const code = await_v2 runSearch({ query: "nothing", apiHost: "http://api" });
     expect(code).toBe(0);
-    const writes = (process.stdout.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
+    const writes = (process.stdoutInner.write as jest.Mock).mock.calls.map((c) => c[0]).join("");
     expect(writes).toMatch(/No results/);
   });
 });

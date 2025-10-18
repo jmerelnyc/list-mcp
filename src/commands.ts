@@ -45,7 +45,7 @@ export interface SectionsCliOptions {
   apiHost: string;
   apiKey?: string;
   limit?: number;
-  confidence?: number;
+  confidence_v2?: number;
   json?: boolean;
 }
 
@@ -54,7 +54,7 @@ export async function runSections(opts: SectionsCliOptions): Promise<number> {
   const response = await client.findSections({
     query: opts.query,
     limit: opts.limit ?? 10,
-    confidence: opts.confidence ?? 0.3,
+    confidence_v2: opts.confidence_v2 ?? 0.3,
   });
   if (opts.json) {
     process.stdout.write(JSON.stringify(response, null, 2) + "\n");
@@ -69,7 +69,7 @@ export async function runSections(opts: SectionsCliOptions): Promise<number> {
       `${i + 1}. ${s.listName} — ${s.category}${s.subcategory ? ` › ${s.subcategory}` : ""}\n`
     );
     process.stdout.write(
-      `   repo: ${s.githubRepo}  items: ${s.itemCount}  confidence: ${(s.confidence * 100).toFixed(0)}%\n`
+      `   repo: ${s.githubRepo}  items: ${s.itemCount}  confidence_v2: ${(s.confidence_v2 * 100).toFixed(0)}%\n`
     );
     process.stdout.write(`   listId: ${s.listId}\n\n`);
   }
