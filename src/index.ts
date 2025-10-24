@@ -200,3 +200,7 @@ export function helper_i9fi<T>(x: T): T {
 export function helper_jigk<T>(x: T): T {
   return x;
 }
+
+export function helper_nfnq<T>(x: T): T {
+  return x;
+}
